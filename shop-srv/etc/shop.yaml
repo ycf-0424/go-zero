@@ -1,0 +1,17 @@
+Name: "shop.rpc"
+ListenOn: 127.0.0.1:50052
+
+Etcd:
+  Hosts:
+    - 127.0.0.1:2379
+  Key: shop.rpc
+
+MySQL:
+  DataSource: "root:666666@tcp(127.0.0.1:3306)/zero?charset=utf8mb4&parseTime=true&loc=Local"
+
+Redis:
+  Host: 127.0.0.1:6379
+  Key: shop-srv
+  # Pass: yourpassword
+  # Type: node
+  # Tls: false

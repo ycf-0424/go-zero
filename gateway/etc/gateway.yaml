@@ -1,0 +1,20 @@
+Name: gateway
+Host: 0.0.0.0
+Port: 8888
+
+#UserRpc:
+#  Target: 127.0.0.1:50051
+#ShopRpc:
+# Target: 127.0.0.1:50052
+
+UserRpc:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: user.rpc
+
+ShopRpc:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: shop.rpc

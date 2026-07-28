@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package shop;
+
+option go_package = "./shop";
+
+message ShopAddReq {
+  string name = 1;
+}
+
+message ShopAddResp {
+  int64 id = 1;
+}
+
+service ShopService {
+  rpc Shop(ShopAddReq) returns (ShopAddResp);
+}

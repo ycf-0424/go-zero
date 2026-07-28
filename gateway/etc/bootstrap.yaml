@@ -1,0 +1,12 @@
+# ==================== Nacos 引导配置 ====================
+# 本文件仅存 Nacos 连接参数，不包含业务配置。
+# 业务配置（gateway.yaml）已迁移到 Nacos 控制台中管理。
+# 启动时：LoadConfig 先读本文件获取 Nacos 地址 → 连 Nacos 拉网关配置 → 解析启动。
+# Nacos 不可用时自动降级到本地的 etc/gateway.yaml，不会阻塞启动。
+
+Nacos:
+  ServerAddr: 127.0.0.1:8848      # Nacos gRPC 端口（不是控制台 8080）
+  DataID: gateway.yaml             # Nacos 中配置项的 Data ID
+  Group: DEFAULT_GROUP             # 配置分组
+  NamespaceID: ""                  # 命名空间 ID，空字符串 = public
+  AuthToken: VGhpc0lzTXlDdXN0b21TZWNyZXRLZXkwMTIzNDU2Nzg=   # Nacos 2.4+ 认证 Token（Base64 编码的密钥）

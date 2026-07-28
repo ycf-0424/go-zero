@@ -1,0 +1,57 @@
+syntax = "v1"
+
+info (
+	title: "BW CLI Gateway"
+)
+
+type RegisterReq {
+	Name     string `json:"name"`
+	Password string `json:"password"`
+	Email    string `json:"email"`
+}
+
+type RegisterResp {
+	UserId int64  `json:"user_id"`
+	Name   string `json:"name"`
+}
+
+type LoginReq {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
+type LoginResp {
+	UserId int64  `json:"user_id"`
+	Name   string `json:"name"`
+	Token  string `json:"token"`
+}
+
+type ShopAddReq {
+	Name string `json:"name"`
+}
+
+type ShopAddResp {
+	Id int64 `json:"id"`
+}
+
+@server (
+	prefix: /api/v1/user
+	group:  user
+)
+service gateway {
+	@handler register
+	post /register (RegisterReq) returns (RegisterResp)
+
+	@handler login
+	post /login (LoginReq) returns (LoginResp)
+}
+
+@server (
+	prefix: /api/v1/shop
+	group:  shop
+)
+service gateway {
+	@handler shopAdd
+	post /add (ShopAddReq) returns (ShopAddResp)
+}
+

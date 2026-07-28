@@ -1,0 +1,14 @@
+Name: user.rpc
+ListenOn: 127.0.0.1:50051
+
+Etcd:
+  Hosts:
+    - 127.0.0.1:2379
+  Key: user.rpc
+
+MySQL:
+  DataSource: "root:666666@tcp(127.0.0.1:3306)/zero?charset=utf8mb4&parseTime=true&loc=Local"
+
+JWT:
+  Secret: "your-secret-key-here" #签名秘钥
+  Expire: 86400  #过期时间

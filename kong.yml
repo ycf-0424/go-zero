@@ -1,0 +1,50 @@
+# ============================================================
+# Kong 声明式配置（DB-less 模式）
+# 文件：kong.yml
+# 作用：定义网关的所有路由转发规则，无需数据库，重启即生效
+# ============================================================
+
+# Kong 配置格式版本号，固定值
+_format_version: "3.0"
+
+# ---------- 上游服务（Upstream）----------
+# 定义后端真实服务的地址池，支持多个 target 做负载均衡
+# Kong 通过 host 字段匹配 upstream 名称来转发请求
+
+upstreams:
+  - name: go-zero-gateway                              # 上游名称，service 的 host 需与此一致
+    targets:
+      - target: host.docker.internal:8888              # 后端地址。容器内用 host.docker.internal 访问宿主机
+
+# ---------- 服务（Service）----------
+# 将 upstream 包装为逻辑服务，指定协议和端口
+# routes 嵌套在 service 内，自动归属到该服务
+
+services:
+  - name: go-zero-api                                  # 服务名（Admin API 中可见）
+    host: go-zero-gateway                              # 匹配上面的 upstream.name
+    port: 8888                                         # 转发目标端口
+    protocol: http                                     # 协议（http / https / grpc 等）
+
+
+    # ---------- 路由（Route）----------
+    # 定义入口规则：什么路径 + 什么方法 → 转发到当前 service
+    routes:
+
+      # 用户注册
+      - name: user-register                            # 路由名称
+        paths: ["/api/v1/user/register"]               # 匹配的请求路径
+        methods: ["POST"]                              # 匹配的 HTTP 方法
+        strip_path: false                              # false = 保留原始路径转发，不剥掉匹配的前缀
+
+      # 用户登录
+      - name: user-login
+        paths: ["/api/v1/user/login"]
+        methods: ["POST"]
+        strip_path: false
+
+      # 添加店铺
+      - name: shop-add
+        paths: ["/api/v1/shop/add"]
+        methods: ["POST"]
+        strip_path: false

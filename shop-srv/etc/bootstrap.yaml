@@ -1,0 +1,12 @@
+# ==================== Nacos 引导配置 ====================
+# 本文件仅存 Nacos 连接参数，不包含业务配置。
+# 业务配置（shop-srv.yaml）已迁移到 Nacos 控制台中管理。
+# 启动时：LoadConfig 先读本文件获取 Nacos 地址 → 连 Nacos 拉配置 → 解析启动。
+# Nacos 不可用时自动降级到本地的 etc/shop.yaml，不会阻塞启动。
+
+Nacos:
+  ServerAddr: 127.0.0.1:8848
+  DataID: shop-srv.yaml
+  Group: DEFAULT_GROUP
+  NamespaceID: ""
+  AuthToken: VGhpc0lzTXlDdXN0b21TZWNyZXRLZXkwMTIzNDU2Nzg=
